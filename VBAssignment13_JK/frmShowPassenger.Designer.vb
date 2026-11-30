@@ -24,6 +24,7 @@ Partial Class frmShowPassenger
     Private Sub InitializeComponent()
         Me.lstPassengers = New System.Windows.Forms.ListBox()
         Me.btnExit = New System.Windows.Forms.Button()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'lstPassengers
@@ -45,11 +46,21 @@ Partial Class frmShowPassenger
         Me.btnExit.Text = "Exit"
         Me.btnExit.UseVisualStyleBackColor = True
         '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Location = New System.Drawing.Point(29, 15)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(787, 30)
+        Me.Label1.TabIndex = 20
+        Me.Label1.Text = "ID, First Name, Last Name, Address, City, State, Zip, Phone Number, Email"
+        '
         'frmShowPassenger
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(13.0!, 30.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1257, 525)
+        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.btnExit)
         Me.Controls.Add(Me.lstPassengers)
         Me.Font = New System.Drawing.Font("Comic Sans MS", 13.0!)
@@ -57,9 +68,11 @@ Partial Class frmShowPassenger
         Me.Name = "frmShowPassenger"
         Me.Text = "frmShowPassenger"
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
 
     Friend WithEvents lstPassengers As ListBox
     Friend WithEvents btnExit As Button
+    Friend WithEvents Label1 As Label
 End Class
