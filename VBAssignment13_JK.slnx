@@ -3,7 +3,7 @@
     <Platform Name="Any CPU" />
     <Platform Name="x64" />
   </Configurations>
-  <Project Path="VBAssignment13_JK/VBAssignment13_JK.vbproj">
+  <Project Path="VBAssignment13_JK/VBAssignment13_JK.vbproj" Id="b4611ee8-32ce-4a93-a62c-48be876b64c9">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
 </Solution>

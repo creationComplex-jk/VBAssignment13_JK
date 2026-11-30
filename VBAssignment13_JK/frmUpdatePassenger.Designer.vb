@@ -22,13 +22,24 @@ Partial Class frmUpdatePassenger
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.btnExit = New System.Windows.Forms.Button()
         Me.SuspendLayout()
+        '
+        'btnExit
+        '
+        Me.btnExit.Location = New System.Drawing.Point(1055, 51)
+        Me.btnExit.Name = "btnExit"
+        Me.btnExit.Size = New System.Drawing.Size(122, 73)
+        Me.btnExit.TabIndex = 19
+        Me.btnExit.Text = "Exit"
+        Me.btnExit.UseVisualStyleBackColor = True
         '
         'frmUpdatePassenger
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(13.0!, 30.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1252, 645)
+        Me.ClientSize = New System.Drawing.Size(1252, 615)
+        Me.Controls.Add(Me.btnExit)
         Me.Font = New System.Drawing.Font("Comic Sans MS", 13.0!)
         Me.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.Name = "frmUpdatePassenger"
@@ -36,4 +47,6 @@ Partial Class frmUpdatePassenger
         Me.ResumeLayout(False)
 
     End Sub
+
+    Friend WithEvents btnExit As Button
 End Class

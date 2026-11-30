@@ -1,6 +1,44 @@
-﻿Public Class frmAddPassenger
+﻿Imports System.Data.SQLite
+
+Public Class frmAddPassenger
 
     Private Sub frmAddPassenger_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strStateQuery As String =
+                "
+                SELECT *
+                FROM TStates
+                "
+            Using command As New SQLiteCommand(strStateQuery, conn)
+                Dim adapter As New SQLiteDataAdapter(command)
+                Dim dataTable As New DataTable()
+                adapter.Fill(dataTable)
 
+                cboStates.DataSource = dataTable
+                cboStates.DisplayMember = "strState"
+                cboStates.ValueMember = "intStateID"
+            End Using
+        End Using
+
+    End Sub
+
+    Private Sub btnExit_Click(sender As Object, e As EventArgs) Handles btnExit.Click
+        Me.Close()
+    End Sub
+
+    Private Sub btnSubmit_Click(sender As Object, e As EventArgs) Handles btnSubmit.Click
+        Using conn As New SQLiteConnection(connectionString)
+            conn.Open()
+            Dim strAddQuery As String =
+                $"
+                INSERT INTO TPassengers
+                VALUES
+                ('{txtFirstName.Text}', '{txtLastName.Text}', '{txtAddress.Text}', '{txtCity.Text}', {cboStates.ValueMember}, '{txtZip.Text}', '{txtPhoneNumber.Text}', '{txtEmail.Text}');
+                "
+            Using command As New SQLiteCommand(strAddQuery, conn)
+                command.ExecuteNonQuery()
+            End Using
+        End Using
     End Sub
 End Class

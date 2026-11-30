@@ -22,13 +22,36 @@ Partial Class frmShowPassenger
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.lstPassengers = New System.Windows.Forms.ListBox()
+        Me.btnExit = New System.Windows.Forms.Button()
         Me.SuspendLayout()
+        '
+        'lstPassengers
+        '
+        Me.lstPassengers.Cursor = System.Windows.Forms.Cursors.Arrow
+        Me.lstPassengers.FormattingEnabled = True
+        Me.lstPassengers.ItemHeight = 30
+        Me.lstPassengers.Location = New System.Drawing.Point(34, 48)
+        Me.lstPassengers.Name = "lstPassengers"
+        Me.lstPassengers.Size = New System.Drawing.Size(1022, 424)
+        Me.lstPassengers.TabIndex = 0
+        '
+        'btnExit
+        '
+        Me.btnExit.Location = New System.Drawing.Point(1089, 105)
+        Me.btnExit.Name = "btnExit"
+        Me.btnExit.Size = New System.Drawing.Size(122, 327)
+        Me.btnExit.TabIndex = 19
+        Me.btnExit.Text = "Exit"
+        Me.btnExit.UseVisualStyleBackColor = True
         '
         'frmShowPassenger
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(13.0!, 30.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1247, 638)
+        Me.ClientSize = New System.Drawing.Size(1257, 525)
+        Me.Controls.Add(Me.btnExit)
+        Me.Controls.Add(Me.lstPassengers)
         Me.Font = New System.Drawing.Font("Comic Sans MS", 13.0!)
         Me.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.Name = "frmShowPassenger"
@@ -36,4 +59,7 @@ Partial Class frmShowPassenger
         Me.ResumeLayout(False)
 
     End Sub
+
+    Friend WithEvents lstPassengers As ListBox
+    Friend WithEvents btnExit As Button
 End Class
