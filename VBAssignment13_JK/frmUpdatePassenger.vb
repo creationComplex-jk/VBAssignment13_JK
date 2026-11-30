@@ -49,22 +49,21 @@ Public Class frmUpdatePassenger
                 conn.Open()
                 Dim strPassengerQuery As String =
                     $"
-                SELECT *
-                FROM TPassengers
-                WHERE intPassengerID = {cboPassengers.SelectedValue}
-                "
+                    SELECT *
+                    FROM TPassengers
+                    WHERE intPassengerID = {cboPassengers.SelectedValue}
+                    "
                 Using command As New SQLiteCommand(strPassengerQuery, conn)
                     Using reader As SQLiteDataReader = command.ExecuteReader()
-                        While reader.Read()
-                            txtFirstName.Text = reader.GetString(1)
-                            txtLastName.Text = reader.GetString(2)
-                            txtAddress.Text = reader.GetString(3)
-                            txtCity.Text = reader.GetString(4)
-                            cboStates.SelectedValue = reader.GetInt32(5)
-                            txtZip.Text = reader.GetString(6)
-                            txtPhoneNumber.Text = reader.GetString(7)
-                            txtEmail.Text = reader.GetString(8)
-                        End While
+                        reader.Read()
+                        txtFirstName.Text = reader.GetString(1)
+                        txtLastName.Text = reader.GetString(2)
+                        txtAddress.Text = reader.GetString(3)
+                        txtCity.Text = reader.GetString(4)
+                        cboStates.SelectedValue = reader.GetInt32(5)
+                        txtZip.Text = reader.GetString(6)
+                        txtPhoneNumber.Text = reader.GetString(7)
+                        txtEmail.Text = reader.GetString(8)
                     End Using
                 End Using
             End Using
@@ -74,7 +73,16 @@ Public Class frmUpdatePassenger
     Private Sub btnSubmit_Click(sender As Object, e As EventArgs) Handles btnSubmit.Click
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
-            Dim
+            Dim strUpdateQuery As String =
+                $"
+                UPDATE TPassengers
+                SET strFirstName = '{txtFirstName.Text}', strLastName = '{txtLastName.Text}', strCity = '{txtCity.Text}', intStateID = '{cboStates.SelectedValue}', strZip = '{txtZip.Text}', strPhoneNumber = '{txtPhoneNumber.Text}',strEmail = '{txtEmail.Text}'
+                WHERE intPassengerID = {cboPassengers.SelectedValue}
+                "
+            Using command As New SQLiteCommand(strUpdateQuery, conn)
+                command.ExecuteNonQuery()
+                MessageBox.Show("Information Updated!")
+            End Using
         End Using
     End Sub
 End Class
