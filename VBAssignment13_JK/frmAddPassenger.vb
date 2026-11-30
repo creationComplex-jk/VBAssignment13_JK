@@ -30,11 +30,23 @@ Public Class frmAddPassenger
     Private Sub btnSubmit_Click(sender As Object, e As EventArgs) Handles btnSubmit.Click
         Using conn As New SQLiteConnection(connectionString)
             conn.Open()
+            Dim intNextPrimaryKey As Integer
+            Dim strKeyQuery As String =
+                "
+                SELECT MAX(intPassengerID) + 1 FROM TPassengers
+                "
+            Using command As New SQLiteCommand(strKeyQuery, conn)
+                Using reader As SQLiteDataReader = command.ExecuteReader()
+                    reader.Read()
+                    intNextPrimaryKey = reader.GetInt32(0)
+                End Using
+            End Using
+
             Dim strAddQuery As String =
                 $"
                 INSERT INTO TPassengers
                 VALUES
-                ('SELECT MAX(intPassengerID) + 1 FROM TPassengers', '{txtFirstName.Text}', '{txtLastName.Text}', '{txtAddress.Text}', '{txtCity.Text}', {cboStates.SelectedValue}, '{txtZip.Text}', '{txtPhoneNumber.Text}', '{txtEmail.Text}');
+                ({intNextPrimaryKey}, '{txtFirstName.Text}', '{txtLastName.Text}', '{txtAddress.Text}', '{txtCity.Text}', {cboStates.SelectedValue}, '{txtZip.Text}', '{txtPhoneNumber.Text}', '{txtEmail.Text}');
                 "
             Using command As New SQLiteCommand(strAddQuery, conn)
                 command.ExecuteNonQuery()
