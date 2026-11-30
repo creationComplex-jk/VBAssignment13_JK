@@ -34,7 +34,7 @@ Public Class frmAddPassenger
                 $"
                 INSERT INTO TPassengers
                 VALUES
-                ('{txtFirstName.Text}', '{txtLastName.Text}', '{txtAddress.Text}', '{txtCity.Text}', {cboStates.ValueMember}, '{txtZip.Text}', '{txtPhoneNumber.Text}', '{txtEmail.Text}');
+                ('SELECT MAX(intPassengerID) + 1 FROM TPassengers', '{txtFirstName.Text}', '{txtLastName.Text}', '{txtAddress.Text}', '{txtCity.Text}', {cboStates.SelectedValue}, '{txtZip.Text}', '{txtPhoneNumber.Text}', '{txtEmail.Text}');
                 "
             Using command As New SQLiteCommand(strAddQuery, conn)
                 command.ExecuteNonQuery()
