@@ -38,6 +38,7 @@ Public Class frmAddPassenger
                 "
             Using command As New SQLiteCommand(strAddQuery, conn)
                 command.ExecuteNonQuery()
+                MessageBox.Show("Passenger Added!")
             End Using
         End Using
     End Sub
